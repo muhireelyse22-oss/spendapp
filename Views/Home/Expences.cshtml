@@ -1,0 +1,43 @@
+@using System.Linq
+@model IEnumerable<spendapp.Models.Expence>
+
+@{
+    ViewData["Title"] = "Expences";
+}
+
+<h2>Expences</h2>
+
+<p>
+    <a asp-action="CreateEditExpences" class="btn btn-primary">Create New</a>
+</p>
+
+<h4>Total Expenses: @Model?.Sum(x => x.Value).ToString("C")</h4>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Value</th>
+            <th>Description</th>
+            <th>Action</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Value.ToString("C")</td>
+            <td>@item.Description</td>
+            <td>
+                <a asp-action="CreateEditExpences" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Edit</a>
+                <form asp-action="Delete" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this item?');">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
